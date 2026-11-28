@@ -1,14 +1,28 @@
+#include "raylib.h"
 
+#include "scenes.h"
 
-#define SCENE_LIST(X) \
-  X(WIN_MENU,   500, 400, "Melnica - Menu") \
-  X(WIN_GAME,   500, 400, "Melnica - Menu") \
-  X(WIN_EDITOR, 500, 400, "Melnica - Menu") \
-  X(WIN_SERVER, 500, 400, "Melnica - Menu")
+int main (void)
+{
+  InitWindow(500, 400, "Melnica");
+  SetExitKey(KEY_NULL);
+  SetTargetFPS(24);
 
-typedef enum {
-#define AS_ENUM(name, w, h, title, ...) name,
-  SCENE_LIST(AS_ENUM)
-#undef AS_ENUM
-} WinScene;
+  switch_window_to(g_current_scene);
 
+  for (;;) {
+    if (g_current_scene == WIN_MENU && IsKeyPressed(KEY_ESCAPE)) break;
+    switch (g_current_scene) {
+#define AS_CASE(name, uad, ...) \
+    case name:\
+      uad ();\
+      break;
+    SCENE_LIST(AS_CASE)
+#undef AS_CASE
+    }
+  }
+
+  CloseWindow();
+
+  return 0;
+}
