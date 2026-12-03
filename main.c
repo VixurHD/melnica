@@ -10,7 +10,7 @@ int main (void)
 
   switch_window_to(g_current_scene);
 
-  for (;;) {
+  while (!WindowShouldClose()) {
     if (g_current_scene == WIN_MENU && IsKeyPressed(KEY_ESCAPE)) break;
     switch (g_current_scene) {
 #define AS_CASE(name, uad, ...) \

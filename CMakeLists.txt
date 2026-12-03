@@ -22,7 +22,10 @@ FetchContent_MakeAvailable(raylib)
 add_executable(melnica 
     main.c
     scenes.c
+    UI.c
     menu.c
+    connect.c
+    editor.c
 )
 target_link_libraries(melnica PRIVATE raylib)
 
