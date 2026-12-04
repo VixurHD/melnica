@@ -18,8 +18,8 @@ void uad_connect (void)
 
   DrawText("Server address", 40, 130, 16, GRAY);
   DrawText("Port", 330, 130, 16, GRAY);
-  TextField(ID_HOST, (Rectangle){ 40, 152, 280, 30 }, g_host_text, sizeof(g_host_text), TF_HOST, true);
-  TextField(ID_PORT, (Rectangle){ 330, 152, 130, 30 }, g_port_text, sizeof(g_port_text), TF_NUMBER, true);
+  TextField(UNIID, (Rectangle){ 40, 152, 280, 30 }, g_host_text, sizeof(g_host_text), TF_HOST, true);
+  TextField(UNIID, (Rectangle){ 330, 152, 130, 30 }, g_port_text, sizeof(g_port_text), TF_NUMBER, true);
 
   if (Button((Rectangle){ 380, 360, 100, 28 }, "Back", false) || IsKeyPressed(KEY_ESCAPE)) {
     go_back

@@ -24,16 +24,16 @@ bool TextField (int id, Rectangle rect, char *buf, int cap, TextFilter filter, b
   if (Button((Rectangle){ rect.x, rect.y + rect.height*((id)+1),\
                           rect.width, rect.height }, s, false)) {\
     *selected = (id);\
-    open = false;\
+    g_focus_id = 0;\
   }
+/* open = false;\ */
 
 #define DEFINE_SELECTOR(fname, LIST, etype)\
-bool fname(Rectangle rect, etype *selected, bool open)\
+void fname(Rectangle rect, etype *selected, int id)\
 {\
   static const char *names[] = { LIST(SELECTOR_NAME) };\
-  if (Button(rect, names[*selected], true)) open = !open;\
-  if (open) { LIST(SELECTOR_BUTTON) }\
-  return open;\
+  if (Button(rect, names[*selected], true)) g_focus_id = id;\
+  if (g_focus_id == id) { LIST(SELECTOR_BUTTON) }\
 }
 
 #endif

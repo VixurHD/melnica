@@ -58,7 +58,10 @@ bool TextField(int id, Rectangle rect, char *buf, int cap, TextFilter filter, bo
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     if (hovered && active)     g_focus_id = id;
-    else if (g_focus_id == id) g_focus_id =  0;
+    else if (g_focus_id == id) {
+      g_focus_id =  0;
+      SetMouseCursor(MOUSE_CURSOR_DEFAULT);
+    }
   }
   bool focused = (g_focus_id == id) && active;
 
@@ -86,11 +89,9 @@ bool TextField(int id, Rectangle rect, char *buf, int cap, TextFilter filter, bo
     }
     if ((IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) && len > 0) buf[--len] = '\0';
     if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) entered = true;
-
-    SetMouseCursor(MOUSE_CURSOR_IBEAM);
-  } else {
-    SetMouseCursor(MOUSE_CURSOR_IBEAM);
   }
+  if (hovered && active) SetMouseCursor(MOUSE_CURSOR_IBEAM);
+  else if (hovered) SetMouseCursor(MOUSE_CURSOR_DEFAULT);
 
   Color bg = active ? (focused ? (Color){ 245, 245, 250, 255 } : LIGHTGRAY) : (Color){ 70, 70, 75, 255 };
   DrawRectangleRec(rect, bg);

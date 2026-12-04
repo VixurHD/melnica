@@ -1,6 +1,8 @@
 #ifndef SCENES_H
 #define SCENES_H
 
+#define UNIID (__COUNTER__ + 100)
+
 #define SCENE_LIST(X) \
   /* Сцены(окна) игры
    * Имя    ,     функции обновления,  w    h    Заголовок окна   Дополнительные вызовы при переходе*/\

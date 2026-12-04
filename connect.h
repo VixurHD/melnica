@@ -2,7 +2,7 @@
 #define CONNECT_H
 
 enum {
-  ID_HOST,
+  ID_HOST=1,
   ID_PORT,
 };
 
