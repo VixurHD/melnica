@@ -6,6 +6,8 @@
 #include "scenes.h"
 #include "UI.h"
 
+#include "main.h"
+
 /* enum { */
 /* #define AS_ENUM(id, s) id, */
 /*   TEST_SELECTOR(AS_ENUM) */
@@ -19,6 +21,10 @@
 void uad_menu (void)
 {
   BeginDrawing();
+
+  once {
+    log_info("first");
+  }
 
   ClearBackground(COLOR_BG);
 
