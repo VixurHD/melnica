@@ -24,6 +24,7 @@ bool Button (Rectangle rect, const char *text, bool active)
 }
 
 int g_focus_id = 0;
+int g_in_block_id = -1;
 static bool filter_char(TextFilter f, int ch, char *out) {
   switch (f) {
     case TF_TEXT:
